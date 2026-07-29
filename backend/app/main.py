@@ -1,54 +1,44 @@
-from pathlib import Path
-import shutil
-
-from fastapi import FastAPI, File, UploadFile
+from fastapi import FastAPI, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
+import shutil
+import os
 
-app = FastAPI(
-    title="VisionInspect AI API",
-    version="1.0.0"
-)
+from models.yolo_detector import YOLODetector
 
-origins = [
-    "http://localhost:5173",
-]
+app = FastAPI()
 
+# Enable CORS
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=origins,
+    allow_origins=["http://localhost:5173"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-UPLOAD_DIR = Path("uploads")
-UPLOAD_DIR.mkdir(exist_ok=True)
+UPLOAD_FOLDER = "uploads"
+
+os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+
+# Load YOLO only once
+detector = YOLODetector()
 
 
 @app.get("/")
-def root():
-    return {
-        "message": "Welcome to VisionInspect AI Backend!"
-    }
-
-
-@app.get("/health")
-def health():
-    return {
-        "status": "success",
-        "backend": "running",
-        "version": "1.0.0"
-    }
+def home():
+    return {"message": "VisionInspect AI Backend Running"}
 
 
 @app.post("/upload")
 async def upload_image(file: UploadFile = File(...)):
-    file_path = UPLOAD_DIR / file.filename
+    file_path = os.path.join(UPLOAD_FOLDER, file.filename)
 
-    with file_path.open("wb") as buffer:
+    with open(file_path, "wb") as buffer:
         shutil.copyfileobj(file.file, buffer)
 
+    detected_objects = detector.detect_objects(file_path)
+
     return {
-        "message": "Image uploaded successfully!",
-        "filename": file.filename
+        "filename": file.filename,
+        "objects": detected_objects
     }
