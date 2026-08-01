@@ -8,7 +8,8 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
-dist
+dist/
+.env
 dist-ssr
 *.local
 
@@ -22,3 +23,29 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Uploads
+backend/app/uploads/*
+!backend/app/uploads/.gitkeep
+
+backend/app/reports/*
+!backend/app/reports/.gitkeep
+
+# React
+frontend/node_modules/
+frontend/dist/
+
+# Environment
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

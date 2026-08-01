@@ -51,6 +51,7 @@ python-dotenv==1.2.2
 python-multipart==0.0.32
 PyYAML==6.0.3
 regex==2026.7.19
+reportlab==5.0.0
 requests==2.34.2
 rich==15.0.0
 safetensors==0.8.0

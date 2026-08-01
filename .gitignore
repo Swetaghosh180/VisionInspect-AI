@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Uploads
+backend/app/uploads/
+
+# Reports
+backend/app/reports/
+
+# Node
+frontend/node_modules/
+
+# Vite
+frontend/dist/
+
+# Environment
+.env
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

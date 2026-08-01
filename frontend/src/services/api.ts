@@ -11,8 +11,16 @@ export async function uploadImage(file: File) {
   });
 
   if (!response.ok) {
-    throw new Error("Upload failed");
+    const error = await response.json();
+
+    throw new Error(
+      error.detail || "Image analysis failed."
+    );
   }
 
   return response.json();
+}
+
+export function downloadReport(pdfFilename: string) {
+  window.open(`${API_URL}/download/${pdfFilename}`, "_blank");
 }
