@@ -28,5 +28,5 @@ function Dashboard({children}:Props){
     )
 
 }
-<p>{result.caption}</p>
+
 export default Dashboard;

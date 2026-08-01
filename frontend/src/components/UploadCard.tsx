@@ -16,16 +16,16 @@ interface Props {
 }
 
 const ACCEPTED_TYPES = ["image/jpeg", "image/jpg", "image/png", "image/webp"];
-const ACCEPTED_EXT   = ["JPG", "PNG", "JPEG", "WEBP"];
-const MAX_MB         = 10;
-const MAX_BYTES      = MAX_MB * 1024 * 1024;
+const ACCEPTED_EXT = ["JPG", "PNG", "JPEG", "WEBP"];
+const MAX_MB = 10;
+const MAX_BYTES = MAX_MB * 1024 * 1024;
 
 const AI_STEPS = [
-  { icon: ScanSearch, label: "Object Detection",  desc: "YOLOv8 finds every object" },
-  { icon: FileText,   label: "Text Extraction",   desc: "EasyOCR reads all text"    },
-  { icon: Sparkles,   label: "Image Captioning",  desc: "BLIP describes the scene"  },
-  { icon: Brain,      label: "AI Summary",        desc: "Intelligent scene report"  },
-  { icon: FileDown,   label: "PDF Export",        desc: "Full report download"      },
+  { icon: ScanSearch, label: "Object Detection", desc: "YOLOv8 finds every object" },
+  { icon: FileText, label: "Text Extraction", desc: "EasyOCR reads all text" },
+  { icon: Sparkles, label: "Image Captioning", desc: "BLIP describes the scene" },
+  { icon: Brain, label: "AI Summary", desc: "Intelligent scene report" },
+  { icon: FileDown, label: "PDF Export", desc: "Full report download" },
 ];
 
 const TIPS = [
@@ -51,11 +51,11 @@ function orientation(w: number, h: number) {
 export default function UploadCard({
   onFileSelect, onAnalyze, selectedFile, loading, imageDimensions,
 }: Props) {
-  const inputRef   = useRef<HTMLInputElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   const previewRef = useRef<string>("");
   const [dragging, setDragging] = useState(false);
-  const [error, setError]       = useState<{ title: string; detail: string } | null>(null);
-  const [preview, setPreview]   = useState("");
+  const [error, setError] = useState<{ title: string; detail: string } | null>(null);
+  const [preview, setPreview] = useState("");
 
   const validate = (file: File): boolean => {
     if (!ACCEPTED_TYPES.includes(file.type)) {
@@ -96,10 +96,19 @@ export default function UploadCard({
   };
 
   const btn = loading
-    ? { text: "Analyzing...",       icon: <Loader2 className="w-5 h-5 animate-spin" /> }
+    ? {
+      text: "Analyzing...",
+      icon: <Loader2 className="w-5 h-5 animate-spin" />
+    }
     : !selectedFile
-      ? { text: "Select Image First", icon: <CloudUpload className="w-5 h-5" /> }
-      : { text: "Analyze Image",      icon: <ArrowRight className="w-5 h-5" /> };
+      ? {
+        text: "Select Image First",
+        icon: <CloudUpload className="w-5 h-5" />
+      }
+      : {
+        text: "Analyze Image",
+        icon: <ArrowRight className="w-5 h-5" />
+      };
 
   return (
     <section id="upload" className="max-w-5xl mx-auto px-4 sm:px-6 py-16">
@@ -215,10 +224,10 @@ export default function UploadCard({
 
                       <div className="mt-3 grid grid-cols-2 gap-2">
                         {[
-                          { label: "Size",        value: fmtSize(selectedFile.size) },
-                          { label: "Resolution",  value: imageDimensions ? `${imageDimensions.width}×${imageDimensions.height}` : "Loading…" },
+                          { label: "Size", value: fmtSize(selectedFile.size) },
+                          { label: "Resolution", value: imageDimensions ? `${imageDimensions.width}×${imageDimensions.height}` : "Loading…" },
                           { label: "Orientation", value: imageDimensions ? orientation(imageDimensions.width, imageDimensions.height) : "—" },
-                          { label: "Status",      value: "Ready for AI" },
+                          { label: "Status", value: "Ready for AI" },
                         ].map(({ label, value }) => (
                           <div key={label} className="bg-slate-50 dark:bg-slate-700/60 rounded-lg px-3 py-2">
                             <p className="text-[10px] text-slate-400 uppercase tracking-wide">{label}</p>
