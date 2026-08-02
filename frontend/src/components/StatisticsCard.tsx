@@ -25,8 +25,8 @@ export default function StatisticsCard({ result }: Props) {
     { icon: Box,       label: "Objects",    value: result.objects.length,          color: "text-blue-600",    bg: "bg-blue-50 dark:bg-blue-900/40" },
     { icon: AlignLeft, label: "Text Lines", value: result.text.length,             color: "text-cyan-600",    bg: "bg-cyan-50 dark:bg-cyan-900/40" },
     { icon: Target,    label: "Top Conf.",  value: `${topConf}%`,                  color: "text-violet-600",  bg: "bg-violet-50 dark:bg-violet-900/40" },
-    { icon: Clock,     label: "Time",       value: fmtTime(result.processingTime), color: "text-amber-600",   bg: "bg-amber-50 dark:bg-amber-900/40" },
-    { icon: HardDrive, label: "File Size",  value: fmtSize(result.imageSize),      color: "text-rose-600",    bg: "bg-rose-50 dark:bg-rose-900/40" },
+    { icon: Clock,     label: "Time",       value: fmtTime(result.processing_time), color: "text-amber-600",   bg: "bg-amber-50 dark:bg-amber-900/40" },
+    { icon: HardDrive, label: "File Size",  value: fmtSize(result.image_size),      color: "text-rose-600",    bg: "bg-rose-50 dark:bg-rose-900/40" },
     { icon: BarChart3, label: "Status",     value: "Done ✓",                       color: "text-emerald-600", bg: "bg-emerald-50 dark:bg-emerald-900/40" },
   ];
 

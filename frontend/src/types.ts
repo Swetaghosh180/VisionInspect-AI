@@ -16,6 +16,8 @@ export interface AnalysisResult {
 
   pdf_url: string;
 
+  report: string;
+
   image_width: number;
 
   image_height: number;

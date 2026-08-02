@@ -14,7 +14,7 @@ import PDFDownloadCard from "../components/PDFDownloadCard";
 import LoadingOverlay from "../components/LoadingOverlay";
 import FeatureSection from "../components/FeatureSection";
 import TechnologySection from "../components/TechnologySection";
-import Footer from "../components/Footer";
+import Footer from "../components/footer";
 import Toast from "../components/Toast";
 
 import { uploadImage, downloadReport } from "../services/api";
@@ -95,16 +95,16 @@ export default function Home() {
       const processingTime = Date.now() - startTime;
 
       setResult({
-        ...data,
+    ...data,
 
-        processingTime,
+    processing_time: processingTime,
 
-        imageWidth: dimensions.width,
+    image_width: dimensions.width,
 
-        imageHeight: dimensions.height,
+    image_height: dimensions.height,
 
-        imageSize: selectedFile.size,
-      });
+    image_size: selectedFile.size,
+});
 
       setToast({
         message: "Image analyzed successfully!",
@@ -195,9 +195,9 @@ export default function Home() {
                   preview={preview}
                   filename={result.filename}
                   objects={result.objects}
-                  imageWidth={result.imageWidth}
-                  imageHeight={result.imageHeight}
-                  imageSize={result.imageSize}
+                  imageWidth={result.image_width}
+                  imageHeight={result.image_height}
+                  imageSize={result.image_size}
                 />
 
                 <StatisticsCard result={result} />
