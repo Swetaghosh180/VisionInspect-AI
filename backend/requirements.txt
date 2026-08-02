@@ -3,12 +3,13 @@ uvicorn[standard]
 python-multipart
 python-dotenv
 
-ultralytics
-opencv-python-headless
-easyocr
-
 torch
 torchvision
+
+ultralytics
+opencv-python-headless
+
+easyocr
 
 transformers
 accelerate
